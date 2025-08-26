@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وراد - إدارة الصناديق الذكية لتخزين الورد الطائفي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-section">
+            <div class="logo">
+                <img src="logo.png" alt="logo" style="width:100%; height:100%; border-radius:8px;">
+            </div>
+            <div>
+                <h1 class="title">وراد</h1>
+                <p class="subtitle">إدارة الصناديق الذكية لتخزين الورد الطائفي</p>
+            </div>
+        </div>
+        <button class="add-box-btn" onclick="openAddModal()">
+            + إضافة صندوق
+        </button>
+    </header>
+
+    <section class="stats-section">
+        <div class="stat-card">
+            <div class="stat-label">تنبيهات جديدة</div>
+            <div class="stat-number" id="newAlerts">2</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">غير متصل</div>
+            <div class="stat-number" id="disconnected">1</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">متصل</div>
+            <div class="stat-number" id="connected">2</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">إجمالي الصناديق</div>
+            <div class="stat-number" id="totalBoxes">3</div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <aside class="sidebar">
+            <div class="notifications-header">
+                <span class="notifications-title">التنبيهات</span>
+                <span class="notification-badge" id="notifBadge">0</span>
+            </div>
+            
+            <div id="notificationsList">
+                <!-- سيتم توليد التنبيهات برمجياً هنا -->
+            </div>
+        </aside>
+
+        <div class="boxes-grid">
+            <div class="boxes-header">
+                <h2 class="boxes-title">الصناديق الذكية</h2>
+                <div style="font-size: 14px; color: #666;">
+                    يمكنك اضافة صندوق جديد بالضغط على زر إضافة اعلاه
+                </div>
+            </div>
+            
+            <div class="boxes-container" id="boxesContainer">
+                <!-- الصناديق ستتم إضافتها هنا بواسطة JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal إضافة/تعديل صندوق -->
+    <div class="modal" id="boxModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">إضافة صندوق جديد</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <form id="boxForm">
+                <div class="form-group">
+                    <label class="form-label">اسم الصندوق</label>
+                    <input type="text" class="form-input" id="boxName" placeholder="مثل: صندوق الورد الأول" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">رقم الصندوق</label>
+                    <input type="text" class="form-input" id="boxNumber" placeholder="مثل: 22" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">الموقع</label>
+                    <input type="text" class="form-input" id="boxLocation" placeholder="مثل: الحديقة الأمامية" required>
+                </div>
+                
+                <div class="modal-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
